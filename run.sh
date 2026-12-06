@@ -7,16 +7,46 @@ if [[ -n ${BASH_SOURCE[0]:-} ]]; then
 fi
 
 usage() {
-    echo 'Usage: ./run.sh build | test | asm input.asm output.bin [--test] | vm input.bin dump.xml first last' >&2
+    echo 'Usage: ./run.sh build | test | demo 1..5 | asm input.asm output.bin [--test] | vm input.bin dump.xml first last' >&2
     exit 1
 }
 
 case "${1:-}" in
+    demo) [[ $# -eq 2 && $2 == [1-5] ]] || usage ;;
     build|test) [[ $# -eq 1 ]] || usage ;;
     asm) [[ $# -eq 3 || ( $# -eq 4 && $4 == --test ) ]] || usage ;;
     vm) [[ $# -eq 5 ]] || usage ;;
     *) usage ;;
 esac
+
+if [[ $1 == demo ]]; then
+    stage=$2
+    stage_dir=$(mktemp -d "${TMPDIR:-/tmp}/practice4-stage${stage}.XXXXXX")
+    trap 'rm -rf -- "$stage_dir"' EXIT
+    git archive "stage$stage" | tar -xf - -C "$stage_dir"
+    cp run.sh "$stage_dir/run.sh"
+    cd -- "$stage_dir"
+
+    run_example() {
+        local example=$1 first=$2 last=$3
+        echo "=== $example.asm ==="
+        ./run.sh asm "examples/$example.asm" "build/$example.bin"
+        ./run.sh vm "build/$example.bin" "build/$example.xml" "$first" "$last"
+        cat "build/$example.xml"
+    }
+
+    case "$stage" in
+        1|2) ./run.sh asm examples/spec.asm build/spec.bin --test ;;
+        3) run_example copy 10 22 ;;
+        4) run_example sqrt 30 32 ;;
+        5)
+            run_example vector1 100 105
+            run_example vector2 100 105
+            run_example vector3 100 105
+            ;;
+    esac
+    exit 0
+fi
 
 if [[ $1 == vm && ! -f src/Interpreter.java ]]; then
     echo 'The interpreter is available starting with stage3.' >&2
