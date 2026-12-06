@@ -10,8 +10,16 @@ final class ExecutionTests {
         check("copy", 10, 17, 42, 93, 0, 0, 0, 0, 0, 0, 0, 17, 42, 93);
         invalidPrograms();
         highAddress();
+        vectors();
         check("sqrt", 30, 9, 1.4142135623730951, 0);
         Tests.rejects(() -> execute("d802000000d300000000a800000000"));
+    }
+
+    private static void vectors() throws Exception {
+        check("vector1", 100, 1, 2, 3, 4, 5, 6);
+        check("vector2", 100, 0, 9, 7, 12, 100, 20);
+        check("vector3", 100, 1.4142135623730951, 1.7320508075688772, 2.23606797749979,
+                2.6457513110645907, 3.1622776601683795, 3.872983346207417);
     }
 
     static void check(String name, long first, double... values) throws Exception {
