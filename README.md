@@ -77,7 +77,7 @@ java -cp build Assembler examples/spec.asm build/spec.bin --test
 В памяти хранятся только записанные ячейки. Тип ACC и данных — Java `double`.
 Для READ значение ACC должно быть целым допустимым адресом. STORE сохраняет ACC без изменения.
 Повреждённая команда, неизвестный код и ненулевые свободные биты вызывают ошибку с номером команды.
-На этапе 3 исполняются LOAD, READ и STORE.
+На этапе 3 исполняются LOAD, READ и STORE. Этап 4 добавляет SQRT.
 
 ### Копирование массива
 
@@ -97,3 +97,22 @@ java -cp build Interpreter build/copy.bin build/copy.xml 10 22
 В XML корневой элемент `memory` содержит по одному `cell` для каждого адреса в порядке возрастания.
 Адрес записан в атрибуте `address`, значение — в тексте элемента.
 Тест читает XML и проверяет оба массива, а также нули между ними.
+
+### Квадратный корень
+
+[Программа](examples/sqrt.asm) вычисляет корни из 81, 2 и 0.
+SQRT заменяет ACC результатом `Math.sqrt` без округления до целого.
+STORE записывает полученное значение в память.
+
+```bat
+run.bat asm examples/sqrt.asm build/sqrt.bin
+run.bat vm build/sqrt.bin build/sqrt.xml 30 32
+```
+
+```xml
+<memory>
+  <cell address="30">9</cell>
+  <cell address="31">1.4142135623730951</cell>
+  <cell address="32">0</cell>
+</memory>
+```

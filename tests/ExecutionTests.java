@@ -10,6 +10,8 @@ final class ExecutionTests {
         check("copy", 10, 17, 42, 93, 0, 0, 0, 0, 0, 0, 0, 17, 42, 93);
         invalidPrograms();
         highAddress();
+        check("sqrt", 30, 9, 1.4142135623730951, 0);
+        Tests.rejects(() -> execute("d802000000d300000000a800000000"));
     }
 
     static void check(String name, long first, double... values) throws Exception {

@@ -26,7 +26,7 @@ final class Machine {
             case LOAD -> accumulator = instruction.operand();
             case READ -> accumulator = memory.read(Memory.address(accumulator));
             case STORE -> memory.write(instruction.operand(), accumulator);
-            case SQRT -> throw new IllegalArgumentException("SQRT доступна с этапа 4");
+            case SQRT -> accumulator = Math.sqrt(accumulator);
         }
     }
 }
