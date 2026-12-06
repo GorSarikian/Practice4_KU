@@ -8,6 +8,7 @@ public final class Tests {
         fields();
         syntax();
         EncodingTests.run();
+        ExecutionTests.run();
         System.out.println("Все проверки пройдены");
     }
 

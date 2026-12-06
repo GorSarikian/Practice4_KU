@@ -13,6 +13,21 @@ final class MachineCode {
                 .array();
     }
 
+    static Instruction decode(byte[] bytes) {
+        if (bytes.length != SIZE) {
+            throw new IllegalArgumentException("Неполная команда");
+        }
+        ByteBuffer buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
+        int code = Byte.toUnsignedInt(buffer.get());
+        long operand = Integer.toUnsignedLong(buffer.getInt());
+        for (Operation operation : Operation.values()) {
+            if (operation.code == code) {
+                return new Instruction(operation, operand);
+            }
+        }
+        throw new IllegalArgumentException("Неизвестный код " + code);
+    }
+
     static String format(byte[] bytes) {
         return HEX.formatHex(bytes);
     }
