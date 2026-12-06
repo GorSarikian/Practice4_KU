@@ -1,0 +1,17 @@
+/build/
+/out/
+/target/
+*.class
+*.jar
+*.bin
+*.zip
+*.iml
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
