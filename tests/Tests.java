@@ -7,6 +7,7 @@ public final class Tests {
     public static void main(String[] args) throws Exception {
         fields();
         syntax();
+        EncodingTests.run();
         System.out.println("Все проверки пройдены");
     }
 

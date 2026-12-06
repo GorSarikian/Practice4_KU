@@ -26,9 +26,16 @@ public final class Assembler {
             throw new IllegalArgumentException("Входной и выходной файлы совпадают");
         }
         List<Instruction> program = Parser.parse(Files.readAllLines(source));
-        if (args.length == WITH_TEST) {
-            program.forEach(instruction -> System.out.println(instruction.fields()));
+        try (var stream = new java.io.BufferedOutputStream(Files.newOutputStream(output))) {
+            for (Instruction instruction : program) {
+                byte[] bytes = MachineCode.encode(instruction);
+                stream.write(bytes);
+                if (args.length == WITH_TEST) {
+                    System.out.println(MachineCode.format(bytes));
+                }
+            }
         }
+        System.out.println("Ассемблировано команд " + program.size());
     }
 
     private static boolean valid(String[] args) {
