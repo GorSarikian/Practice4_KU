@@ -18,6 +18,29 @@ run.bat test
 run.bat asm examples/spec.asm build/spec.bin --test
 ```
 
+На macOS используйте `run.sh`. Скрипт создаёт каталог `build`, собирает проект и
+запускает команду. Он использует `JAVA_HOME`, установленный системный JDK версии 17
+или новее либо JDK из `PATH`.
+
+```sh
+./run.sh build
+./run.sh test
+./run.sh asm examples/spec.asm build/spec.bin --test
+./run.sh asm examples/vector1.asm build/vector1.bin
+./run.sh vm build/vector1.bin build/vector1.xml 100 105
+cat build/vector1.xml
+```
+
+В командах Windows ниже на macOS замените `run.bat` на `./run.sh`.
+Для демонстрации исторических этапов возьмите скрипт из локальной ветки `main`
+и запустите его в каталоге выбранного этапа:
+
+```sh
+git switch --detach stage1
+git show main:run.sh | bash -s -- asm examples/spec.asm build/spec.bin --test
+git switch main
+```
+
 Те же действия напрямую через JDK после создания каталога `build` выполняются так.
 
 ```sh
